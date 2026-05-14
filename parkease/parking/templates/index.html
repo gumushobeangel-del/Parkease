@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div>
+  <h2>Welcome to Parkease</h2>
+  <p>This is the home page for the Parkease application.</p>
+  <form method="post">
+    {% csrf_token %}
+    {{ form }}
+    <button type="submit">Submit</button>
+  </div>
+{% endblock %}
+
+
+

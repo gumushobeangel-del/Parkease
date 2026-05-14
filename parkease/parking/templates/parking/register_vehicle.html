@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+  <div class="col-md-8">
+
+    <div class="card shadow-sm">
+      <div class="card-header bg-success text-white">
+        <h4 class="mb-0">🚗 Register Vehicle</h4>
+      </div>
+
+      <div class="card-body">
+        <form method="POST">
+          {% csrf_token %}
+
+          <!-- Driver Name -->
+          <div class="mb-3">
+            <label class="form-label fw-bold">Driver Name</label>
+            {{ form.driver_name }}
+            {% if form.driver_name.errors %}
+              <div class="text-danger small">{{ form.driver_name.errors }}</div>
+            {% endif %}
+          </div>
+
+          <!-- Vehicle Type -->
+          <div class="mb-3">
+            <label class="form-label fw-bold">Vehicle Type</label>
+            {{ form.vehicle_type }}
+            {% if form.vehicle_type.errors %}
+              <div class="text-danger small">{{ form.vehicle_type.errors }}</div>
+            {% endif %}
+          </div>
+
+          <!-- Number Plate -->
+          <div class="mb-3">
+            <label class="form-label fw-bold">Number Plate</label>
+            {{ form.number_plate }}
+            {% if form.number_plate.errors %}
+              <div class="text-danger small">{{ form.number_plate.errors }}</div>
+            {% endif %}
+          </div>
+
+          <!-- Vehicle Model -->
+          <div class="mb-3">
+            <label class="form-label fw-bold">Vehicle Model</label>
+            {{ form.vehicle_model }}
+            {% if form.vehicle_model.errors %}
+              <div class="text-danger small">{{ form.vehicle_model.errors }}</div>
+            {% endif %}
+          </div>
+
+          <!-- Color -->
+          <div class="mb-3">
+            <label class="form-label fw-bold">Color</label>
+            {{ form.color }}
+            {% if form.color.errors %}
+              <div class="text-danger small">{{ form.color.errors }}</div>
+            {% endif %}
+          </div>
+
+          <!-- Phone Number -->
+          <div class="mb-3">
+            <label class="form-label fw-bold">Phone Number</label>
+            {{ form.phone_number }}
+            {% if form.phone_number.errors %}
+              <div class="text-danger small">{{ form.phone_number.errors }}</div>
+            {% endif %}
+          </div>
+
+          <!-- NIN (hidden by default, shows for Boda-boda) -->
+          <div class="mb-3" id="ninSection" style="display: none;">
+            <label class="form-label fw-bold">NIN Number</label>
+            {{ form.nin_number }}
+            {% if form.nin_number.errors %}
+              <div class="text-danger small">{{ form.nin_number.errors }}</div>
+            {% endif %}
+          </div>
+
+          <button type="submit" class="btn btn-success w-100">
+            Register Vehicle
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- JS: Show NIN field only for Boda-boda -->
+<script>
+  const vehicleType = document.getElementById('vehicleType');
+  const ninSection = document.getElementById('ninSection');
+
+  function toggleNIN() {
+    if (vehicleType.value === 'boda_boda') {
+      ninSection.style.display = 'block';
+    } else {
+      ninSection.style.display = 'none';
+    }
+  }
+
+  vehicleType.addEventListener('change', toggleNIN);
+  toggleNIN(); // run on page load
+</script>
+
+{% endblock %}
