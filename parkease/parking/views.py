@@ -1,9 +1,13 @@
 import uuid
+from django.http import HttpResponse
 from django.shortcuts import redirect, render
 from django.contrib import messages
 from .forms import VehicleForm
 from .models import Vehicle, ParkingSession, SignOut, ParkingRate
 
+
+def home(request):
+    return HttpResponse("Welcome to ParkEase!")
 
 def index(request):
     return render(request, 'index.html')
